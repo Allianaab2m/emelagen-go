@@ -1,0 +1,36 @@
+# emelagen
+
+A Go library for programs that write [Emela](https://emela.dev) source, such as
+[sqlc-gen-emela](https://github.com/Allianaab2m/sqlc-gen-emela) and
+[protoc-gen-emela](https://github.com/Allianaab2m/protoc-gen-emela). It has the parts that the
+language decides, so that every generator follows the specification in the same way.
+
+```go
+import "github.com/Allianaab2m/emelagen"
+
+emelagen.Ident(emelagen.Snake("dueAt"))  // due_at
+emelagen.Ident("type")                    // type_
+emelagen.Pascal("todo_items")             // TodoItems
+emelagen.Module("menu_v1")                // MenuV1
+emelagen.String(`a "#{b}"`)               // "a \"\#{b}\""
+emelagen.Multiline(sql, "    ")           // """ ... """
+emelagen.Doc(comment, "  ")               //   ## ...
+emelagen.Header("sqlc-gen-emela", "sqlc v1.31.1")
+```
+
+| Function | Follows |
+|---|---|
+| `Ident`, `IsReserved` | Reserved words and words reserved for the future (`[kw.reserved]`, `[kw.future]`) of Emela 0.29, with the seven words that are reserved from 0.30 |
+| `Snake`, `Pascal` | Lower names and type names (`[grammar.lex]`); a name that would start with a digit gets `c_` (`C`) |
+| `Module` | Module names from file names (`[module.name]`) |
+| `String`, `Multiline` | String literals and their escapes (`[lex.literal]`) |
+| `Doc`, `Header` | Doc comments, and the mark of a generated file |
+
+It does not lay code out. A generator that wants `emela fmt --check` to pass lays out its own
+code, and checks its output with `emela fmt --check` in its tests.
+
+## Developing
+
+`go test ./...` runs the tests. With `EMELA_SPEC` set to the `spec` directory of a checkout of
+emela-lang/emela, it also compares the reserved words with chapter 3 of the specification, as CI
+does for the version they follow.

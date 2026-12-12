@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # The reserved words are checked against the specification of the version they follow.
+      - uses: actions/checkout@v4
+        with:
+          repository: emela-lang/emela
+          ref: v0.29.0
+          path: emela
+          sparse-checkout: spec
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
+        env:
+          EMELA_SPEC: ${{ github.workspace }}/emela/spec
