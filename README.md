@@ -34,3 +34,9 @@ code, and checks its output with `emela fmt --check` in its tests.
 `go test ./...` runs the tests. With `EMELA_SPEC` set to the `spec` directory of a checkout of
 emela-lang/emela, it also compares the reserved words with chapter 3 of the specification, as CI
 does with its main branch.
+
+## Releasing
+
+Push a tag `vX.Y.Z` on main. The release workflow runs the tests, publishes a GitHub release and
+asks the Go module proxy for the version. A version the proxy has fetched cannot be changed, so a
+mistake is fixed by a new version.

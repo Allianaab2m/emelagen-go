@@ -1,0 +1,37 @@
+name: Release
+
+# Pushing a tag `v*` runs the tests, publishes a GitHub release with notes from the pull requests
+# since the last tag, and asks the Go module proxy for the version, so that it is listed on
+# pkg.go.dev without waiting for someone to fetch it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/checkout@v4
+        with:
+          repository: emela-lang/emela
+          path: emela
+          sparse-checkout: spec
+      - run: go test ./...
+        env:
+          EMELA_SPEC: ${{ github.workspace }}/emela/spec
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag
+      - name: Ask the module proxy for the version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: GOPROXY=https://proxy.golang.org GOFLAGS=-mod=mod go list -m "github.com/${GITHUB_REPOSITORY}@${TAG}"
