@@ -1,4 +1,4 @@
-# emelagen
+# emelagen-go
 
 A Go library for programs that write [Emela](https://emela.dev) source, such as
 [sqlc-gen-emela](https://github.com/Allianaab2m/sqlc-gen-emela) and
@@ -6,7 +6,7 @@ A Go library for programs that write [Emela](https://emela.dev) source, such as
 language decides, so that every generator follows the specification in the same way.
 
 ```go
-import "github.com/Allianaab2m/emelagen"
+import "github.com/Allianaab2m/emelagen-go" // package emelagen
 
 emelagen.Ident(emelagen.Snake("dueAt"))  // due_at
 emelagen.Ident("type")                    // type_
