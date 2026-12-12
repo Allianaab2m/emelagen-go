@@ -2,9 +2,10 @@ package emelagen
 
 import "strings"
 
-// reserved are the words that cannot be identifiers: [kw.reserved] and [kw.future] of Emela
-// 0.29. `finally`, `break`, `continue`, `for`, `null`, `nil` and `typeof` are only warned about
-// (W1001) until 0.30; they are reserved here already, so generated code does not change in 0.30.
+// reserved are the words that cannot be identifiers: [kw.reserved] and [kw.future] of the latest
+// specification, which may be ahead of the latest release. Avoiding a word that a release does
+// not reserve yet only adds `_` to a name; `finally`, `break`, `continue`, `for`, `null`, `nil`
+// and `typeof`, for one, are warned about (W1001) until 0.30.
 var reserved = map[string]bool{}
 
 func init() {

@@ -13,11 +13,10 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      # The reserved words are checked against the specification of the version they follow.
+      # The reserved words follow the latest specification, ahead of the latest release.
       - uses: actions/checkout@v4
         with:
           repository: emela-lang/emela
-          ref: v0.29.0
           path: emela
           sparse-checkout: spec
       - name: gofmt

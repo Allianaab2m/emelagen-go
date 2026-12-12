@@ -58,7 +58,9 @@ func TestIdent(t *testing.T) {
 }
 
 // TestReservedFollowsTheSpec compares the reserved words with chapter 3 of the specification,
-// in a checkout of emela-lang/emela named by EMELA_SPEC (its `spec` directory).
+// in a checkout of emela-lang/emela named by EMELA_SPEC (its `spec` directory). CI checks out
+// main: the list follows the latest specification, since a reserved word avoided too early does
+// no harm, and one avoided too late breaks the generated code.
 func TestReservedFollowsTheSpec(t *testing.T) {
 	dir := os.Getenv("EMELA_SPEC")
 	if dir == "" {
@@ -80,7 +82,7 @@ func TestReservedFollowsTheSpec(t *testing.T) {
 	want := map[string]bool{}
 	for _, s := range []string{
 		section("## 3.1", "`as` is reserved"),
-		section("## 3.3", "Until 0.30"),
+		section("## 3.3", "## 3.4"),
 	} {
 		for _, m := range word.FindAllStringSubmatch(s, -1) {
 			want[m[1]] = true

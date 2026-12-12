@@ -20,7 +20,7 @@ emelagen.Header("sqlc-gen-emela", "sqlc v1.31.1")
 
 | Function | Follows |
 |---|---|
-| `Ident`, `IsReserved` | Reserved words and words reserved for the future (`[kw.reserved]`, `[kw.future]`) of Emela 0.29, with the seven words that are reserved from 0.30 |
+| `Ident`, `IsReserved` | Reserved words and words reserved for the future (`[kw.reserved]`, `[kw.future]`) of the latest specification, which may reserve a word before a release does |
 | `Snake`, `Pascal` | Lower names and type names (`[grammar.lex]`); a name that would start with a digit gets `c_` (`C`) |
 | `Module` | Module names from file names (`[module.name]`) |
 | `String`, `Multiline` | String literals and their escapes (`[lex.literal]`) |
@@ -33,4 +33,4 @@ code, and checks its output with `emela fmt --check` in its tests.
 
 `go test ./...` runs the tests. With `EMELA_SPEC` set to the `spec` directory of a checkout of
 emela-lang/emela, it also compares the reserved words with chapter 3 of the specification, as CI
-does for the version they follow.
+does with its main branch.
